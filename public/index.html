@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Happy Birthday Ganjoon 👑 | عيد ميلاد سعيد يا جنجون</title>
+  <meta name="description" content="A special 3D birthday surprise waiting for Ganjoon ✨" />
+  <meta property="og:title" content="Happy Birthday Ganjoon 👑✨" />
+  <meta property="og:description" content="Enter the secret password to unlock your 3D birthday gift, جنجون 💌" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#160912" />
+
+  <!-- English Calligraphy + Arabic Calligraphic & Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Sparkles Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Confetti Burst Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Audio Element -->
+  <audio id="bg-audio" preload="auto" loop playsinline></audio>
+
+  <!-- ==================== PAGE 1: 100% ENGLISH + 3D ==================== -->
+  <main id="page-1" class="page page--active" dir="ltr" lang="en" aria-label="Welcome Page">
+    <div class="hero-backdrop">
+      <img id="hero-img" class="hero-img" src="./images/hero.jpg" alt="Happy Birthday My Princess" />
+      <div class="hero-vignette"></div>
+    </div>
+
+    <!-- Floating 3D Ambient Rings -->
+    <div class="scene-3d-orbs" aria-hidden="true">
+      <div class="orb-3d orb-3d--1"></div>
+      <div class="orb-3d orb-3d--2"></div>
+      <div class="ring-3d ring-3d--1"></div>
+      <div class="ring-3d ring-3d--2"></div>
+    </div>
+
+    <div class="hero-stage-3d" id="hero-stage-3d">
+      <div class="hero-content-3d" id="hero-card-3d">
+        <div class="crown-badge layer-z-high" aria-hidden="true">
+          <span class="crown-icon">👑</span>
+          <span id="hero-badge" class="hero-name-badge">✨ جنجون • Sweet 18 ✨</span>
+          <span class="crown-line"></span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title hero-title--en layer-z-top">Happy Birthday Ganjoon</h1>
+        <p id="hero-subtitle" class="hero-subtitle layer-z-mid">22 • 12 • 2008</p>
+
+        <section class="lock-card layer-z-mid" aria-label="Password Unlock">
+          <div class="lock-card__shine" aria-hidden="true"></div>
+          <div class="lock-card__glow" aria-hidden="true"></div>
+
+          <p id="password-prompt" class="lock-prompt">Enter the secret password to unlock your gift</p>
+
+          <form id="unlock-form" class="unlock-form" autocomplete="off" novalidate>
+            <div class="pin-input-wrap">
+              <input
+                id="password-input"
+                class="pin-input"
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="12"
+                placeholder="••••••••"
+                aria-label="Secret password"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-visibility"
+                class="eye-btn"
+                aria-label="Show or hide password"
+                title="Show / Hide"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+
+            <button id="unlock-btn" class="primary-btn btn-3d" type="submit">
+              <span id="unlock-btn-text">Unlock Your Gift</span>
+              <span class="btn-sparkle" aria-hidden="true">✨</span>
+            </button>
+          </form>
+
+          <p id="password-error" class="lock-error" role="alert" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 2: AUTO-PLAY SONG + 3D ALBUM ==================== -->
+  <section id="page-2" class="page" dir="rtl" lang="ar" aria-label="الأغنية وألبوم الصور" hidden>
+    <div class="container">
+      <!-- 3D Music Player Bar -->
+      <header class="music-player card-3d-shell" id="music-player">
+        <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+          <div class="vinyl-disc__inner">🎵</div>
+        </div>
+
+        <div class="music-info">
+          <div class="music-title-row">
+            <h2 id="song-title" class="music-title">Forever Yours 🎵</h2>
+            <div class="equalizer" id="equalizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <p id="song-subtitle" class="music-subtitle">Romantic Piano &amp; Harp</p>
+
+          <div class="progress-row" dir="ltr">
+            <span id="time-current" class="time-label">0:00</span>
+            <input
+              id="audio-seek"
+              class="audio-seek"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Seek music"
+            />
+            <span id="time-duration" class="time-label">0:00</span>
+          </div>
+        </div>
+
+        <div class="music-controls">
+          <button
+            id="play-pause-btn"
+            class="icon-circle-btn btn-3d"
+            type="button"
+            aria-label="تشغيل أو إيقاف الأغنية"
+          >
+            <svg id="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" hidden>
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <button id="audio-tap-banner" class="audio-tap-banner" type="button" hidden>
+        اضغطي هنا لتشغيل الأغنية 🎵
+      </button>
+
+      <!-- Album Heading -->
+      <div class="section-heading">
+        <span class="section-ornament" aria-hidden="true">✦ 3D MEMORIES ✦</span>
+        <h2 id="album-title" class="section-title">ألبوم ذكرياتنا 3D</h2>
+        <p id="album-subtitle" class="section-subtitle">كل صورة هنا حكاية وضحكة وذكرى متتنسيش يا جنجون</p>
+      </div>
+
+      <!-- Interactive 3D Coverflow Stage -->
+      <div class="coverflow-wrapper" aria-label="عرض الصور ثلاثي الأبعاد">
+        <div class="coverflow-stage" id="coverflow-stage"></div>
+        <div class="coverflow-controls">
+          <button id="cf-prev" class="cf-arrow btn-3d" type="button" aria-label="الصورة السابقة">‹</button>
+          <div id="cf-dots" class="cf-dots"></div>
+          <button id="cf-next" class="cf-arrow btn-3d" type="button" aria-label="الصورة التالية">›</button>
+        </div>
+      </div>
+
+      <!-- All 8 Photos 3D Tilt Grid -->
+      <div id="album-grid" class="album-grid"></div>
+
+      <!-- Surprise: Sweet 18 Countdown Card -->
+      <section class="surprise-countdown card-3d-shell" aria-label="العد التنازلي لعيد ميلاد جنجون">
+        <span id="countdown-eyebrow" class="section-ornament">✦ SWEET 18 COUNTDOWN ✦</span>
+        <h3 id="countdown-title" class="countdown-title">فاضل على عيد ميلادك يا جنجون...</h3>
+        <div id="countdown-grid" class="countdown-grid" dir="ltr">
+          <div class="countdown-box"><span id="cd-days">00</span><small>يوم</small></div>
+          <div class="countdown-box"><span id="cd-hours">00</span><small>ساعة</small></div>
+          <div class="countdown-box"><span id="cd-mins">00</span><small>دقيقة</small></div>
+          <div class="countdown-box"><span id="cd-secs">00</span><small>ثانية</small></div>
+        </div>
+        <p id="countdown-subtitle" class="countdown-subtitle" hidden></p>
+      </section>
+
+      <!-- Surprise: Interactive 3D Birthday Cake -->
+      <section class="cake-section card-3d-shell" aria-label="تورتة عيد الميلاد التفاعلية">
+        <span class="section-ornament">✦ MAKE A WISH ✦</span>
+        <h3 class="surprise-heading">اطفي شموع تورتة الـ 18 يا جنجون 🎂</h3>
+        <p class="surprise-sub">اضغطي على الشموع أو الزرار اللي تحت واطلبي أمنية من قلبك</p>
+
+        <div class="cake-stage" id="cake-stage" role="button" tabindex="0" aria-label="تورتة عيد الميلاد - اضغطي لإطفاء الشموع">
+          <div class="cake-candles" id="cake-candles">
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle candle--num"><span>1</span><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle candle--num"><span>8</span><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          </div>
+          <div class="cake-layer cake-layer--top">
+            <div class="cake-icing"></div>
+          </div>
+          <div class="cake-layer cake-layer--bottom">
+            <span class="cake-badge-name">جنجون</span>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <button id="blow-candles-btn" class="luxury-cta-btn cake-btn btn-3d" type="button">
+          اطفي الشموع واطلبي أمنية 🎂
+        </button>
+
+        <div id="cake-wish-card" class="cake-wish-card" hidden>
+          <h4 id="cake-wish-title">أمنيتك وصلت للسما يا جنجون! 🌟</h4>
+          <p id="cake-wish-text"></p>
+          <button id="relight-candles-btn" class="ghost-btn-dark" type="button">ولّعي الشموع تاني ✨</button>
+        </div>
+      </section>
+
+      <!-- Surprise: Hidden Mystery Gift Boxes -->
+      <section class="surprises-section" aria-label="مفاجآت جنجون السرية">
+        <div class="section-heading section-heading--compact">
+          <span id="surprises-eyebrow" class="section-ornament">✦ SURPRISES FOR GANJOON ✦</span>
+          <h2 id="surprises-title" class="section-title">مفاجآت مستخبية ليكي 🎁</h2>
+          <p id="surprises-subtitle" class="section-subtitle">اضغطي على كل صندوق عشان تفتحي المفاجأة اللي جواه</p>
+        </div>
+
+        <div class="gifts-grid">
+          <!-- Gift Box 1: Reasons -->
+          <div class="gift-box" id="gift-reasons" role="button" tabindex="0" aria-expanded="false">
+            <div class="gift-cover">
+              <span class="gift-emoji">🎁</span>
+              <span class="gift-label">افتحي المفاجأة الأولى</span>
+              <span class="gift-hint">اضغطي هنا ✨</span>
+            </div>
+            <div class="gift-content">
+              <h4 id="reasons-title">حاجات بتخلي جنجون مختلفة 💖</h4>
+              <ul id="reasons-list" class="reasons-list"></ul>
+            </div>
+          </div>
+
+          <!-- Gift Box 2: Golden Coupon -->
+          <div class="gift-box" id="gift-coupon" role="button" tabindex="0" aria-expanded="false">
+            <div class="gift-cover">
+              <span class="gift-emoji">🎟️</span>
+              <span class="gift-label">تذكرة سرية ليكي</span>
+              <span class="gift-hint">اضغطي هنا 👑</span>
+            </div>
+            <div class="gift-content gift-content--coupon">
+              <div class="coupon-ticket">
+                <span class="coupon-tag" id="coupon-code">GANJOON-18</span>
+                <h4 id="coupon-title">تذكرة أمنية ذهبية 🎟️</h4>
+                <p id="coupon-text"></p>
+                <small id="coupon-note"></small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gift Box 3: Secret Fireworks Trigger -->
+          <div class="gift-box gift-box--fireworks" id="gift-fireworks" role="button" tabindex="0">
+            <div class="gift-cover">
+              <span class="gift-emoji">🎆</span>
+              <span class="gift-label">زر الفرحة السري</span>
+              <span class="gift-hint">اضغطي للاحتفال 🎉</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom 3D CTA to Page 3 -->
+      <div class="page2-footer">
+        <button id="go-to-page3-btn" class="luxury-cta-btn btn-3d" type="button">
+          <span id="next-page-btn-text">افتحي رسالتك يا جنجون 💌</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: CHIC 3D LETTER + HEART BUBBLES ==================== -->
+  <section id="page-3" class="page" dir="rtl" lang="ar" aria-label="الرسالة الخاصة" hidden>
+    <!-- Moving Heart Bubbles Layer (Inside Page 3 so it renders above Page 3's background) -->
+    <div id="heart-bubbles-layer" class="heart-bubbles-layer" aria-hidden="true"></div>
+    <!-- Foreground delicate floating hearts (non-blocking) -->
+    <div id="heart-foreground-layer" class="heart-foreground-layer" aria-hidden="true"></div>
+
+    <!-- Floating Mini Music Pill -->
+    <div class="floating-music-pill">
+      <button id="mini-music-btn" class="mini-music-btn btn-3d" type="button" aria-label="تشغيل أو إيقاف الموسيقى">
+        <span class="mini-disc" id="mini-disc">🎵</span>
+        <span id="mini-music-label">الموسيقى شغالة</span>
+      </button>
+    </div>
+
+    <div class="letter-stage-3d" id="letter-stage-3d">
+      <div class="letter-wrapper">
+        <article class="letter-card" id="letter-card-3d">
+          <div class="letter-card__shine" aria-hidden="true"></div>
+          <div class="letter-border-inner">
+            <div class="wax-seal" id="wax-seal-btn" role="button" tabindex="0" title="مفاجأة صغيرة 💕" aria-label="ختم القلب السري">
+              <span>❤</span>
+            </div>
+
+            <span id="letter-badge" class="letter-badge">من القلب لجنجون ✨</span>
+            <h2 id="letter-title" class="letter-title">إلى أجمل جنجون...</h2>
+
+            <div class="letter-divider" aria-hidden="true">
+              <span></span><i>✦</i><span></span>
+            </div>
+
+            <!-- Typewriter Destination -->
+            <div id="typewriter-body" class="typewriter-body" aria-live="polite"></div>
+
+            <div id="letter-signature" class="letter-signature" aria-hidden="true"></div>
+
+            <div class="letter-actions">
+              <button id="skip-typewriter-btn" class="ghost-btn" type="button">
+                إظهار الكلام كامل
+              </button>
+              <button id="replay-typewriter-btn" class="ghost-btn" type="button" hidden>
+                إعادة كتابة الرسالة ✨
+              </button>
+              <button id="spawn-hearts-btn" class="ghost-btn" type="button">
+                قلوب أكتر 💖
+              </button>
+              <button id="final-surprise-btn" class="ghost-btn ghost-btn--gold btn-3d" type="button" hidden>
+                افتحي آخر مفاجأة 🎁✨
+              </button>
+              <button id="back-to-album-btn" class="ghost-btn ghost-btn--accent btn-3d" type="button">
+                رجوع للألبوم 📸
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3D PHOTO LIGHTBOX MODAL ==================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="إغلاق">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-nav--prev" type="button" aria-label="السابقة">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+    <button id="lightbox-next" class="lightbox-nav lightbox-nav--next" type="button" aria-label="التالية">›</button>
+  </div>
+
+  <!-- ==================== FINAL SURPRISE MODAL ==================== -->
+  <div id="final-modal" class="final-modal" role="dialog" aria-modal="true" aria-label="المفاجأة الأخيرة لجنجون" hidden>
+    <div class="final-modal__card">
+      <button id="final-modal-close" class="final-modal__close" type="button" aria-label="إغلاق">✕</button>
+      <div class="final-modal__crown">👑</div>
+      <h2 id="final-modal-title" class="final-modal__title">عيد ميلاد سعيد يا جنجون! 👑🎆</h2>
+      <p id="final-modal-subtitle" class="final-modal__subtitle"></p>
+      <div class="final-modal__hearts">💖 ✨ 🎂 ✨ 💖</div>
+      <button id="final-fireworks-again" class="luxury-cta-btn btn-3d" type="button">
+        احتفلي كمان مرة 🎆
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Surprise Toast -->
+  <div id="surprise-toast" class="surprise-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./gift-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
